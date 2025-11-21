@@ -1,12 +1,16 @@
 package Quiz_Poo;
 
+import java.awt.Image;
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
+import javax.swing.Icon;
 
 public class Vista extends javax.swing.JFrame {
 
-    String[] preguntas = {"Como se llama la Mascota de Nintendo", "De que Color es Sonic", "En cual juego puedes Atrapar Criaturas con Pokebolas", "Que compañia creo la consola Play Station", "Cual es el nombre de el hermano de Mario", "A que Animal hace alucion Pikachu", "Que juego consiste en construir con bloques", "Quien secuestra siempre a la princesa Peach", "De que deporte se trata el juego FIFA", "Cual es la consolad de la marca Xbox"};
-    String[][] opciones = {{"Link", "Donkey Kong", "Mario"}, {"Amarillo", "Azul", "Verde"}, {"Mario Bros", "Halo", "Pokemon"}, {"Xbox", "Kalley", "Sony"}, {"Bowser", "Daisy", "Luigi"}, {"Tigre", "Perro", "Raton"}, {"Zelda", "Call of Duty", "Minecraft"}, {"Mario", "Toad", "Bowser"}, {"Basket", "Tenis", "Futbol"}, {"Play Sation", "Nintendo Switch", "Xbox 360"}};
-    int[] respuestas = {2, 2, 2, 2, 2, 2, 2, 2, 2, 2};  
+    String[] preguntas = {"¿Que tipo de clase es personaje?", "Que hacen las clases hijo?", "¿Para que sirven los getters?", "¿Para que se usa el metodo aleatorio?", "¿Que controla controlJuego?", "Un error en validacion causa?", "No inicializar variable causa?", "vista y logica deben separarse para?", "Problema al cargar imagenes?", "Principio para agregar personajes nuevos"};
+    String[][] opciones = {{"Final", "Abstracta", "Estatica"}, {"Duplican codigo", "Eliminan metodos", "Heredan y sobrescriben"}, {" proteger atributos", "crear botones", "cambiar color"}, {"cambiar fondo", "decisiones del juego", "crear ventanas"}, {"El tamaño del Jframe", "progreso y vidas", "El color del texto"}, {"Respuestas incorrectas ", "cierre del proyecto", "duplicar botones"}, {"mayor velocidad ", "valores null", "mas botones"}, {"decorar mejor ", "mantener el codigo", "crear mas ventanas"}, {"se vuelven negras", "rutas invalidas", "no cargan Jlabels"}, {"Abierto / Cerrado", "Recursividad", "Herencia Multiple"}};
+    String[]imagenes = {"1.jpg", "2.png"};
+    int[] respuestas = {1, 2, 0, 1, 1, 1, 1, 1, 1, 0};  
     int index = 0,correct=0;
     private Object jRadioButton1;
     
@@ -15,7 +19,8 @@ public class Vista extends javax.swing.JFrame {
         setTitle("Quiz_Poo");
         setLocationRelativeTo(null);
         this.pasarPregunta();
-        setSize(600,420);
+        setSize(600,420); 
+        
     }
 
    
@@ -25,8 +30,22 @@ public class Vista extends javax.swing.JFrame {
         btn_Opcion1.setText(opciones[index] [0]);
         btn_Opcion2.setText(opciones[index] [1]);
         btn_Opcion3.setText(opciones[index] [2]);
+        this.ponerImagen(imagenes[index]);
     }
     
+    public void ponerImagen(String urlImagen) {
+        try {
+            String ulr_img = "/Quiz_Poo/"+urlImagen;
+            ImageIcon ruta_img = new ImageIcon(getClass().getResource(""+ulr_img));
+            System.out.println("url  "+ruta_img);
+            Image img = ruta_img.getImage().getScaledInstance(
+                    Lbl_Imagen.getWidth(),
+                    Lbl_Imagen.getHeight(),
+                    Image.SCALE_SMOOTH);
+            Lbl_Imagen.setIcon(new ImageIcon(img));
+        } catch (Exception e) {
+        }
+    }
     public void validarRespuesta(String opcionUser) {
         
         String correcta = opciones[index][respuestas[index]];
@@ -53,9 +72,9 @@ public class Vista extends javax.swing.JFrame {
         btn_Opcion3 = new javax.swing.JButton();
         btn_Opcion1 = new javax.swing.JButton();
         btn_Opcion2 = new javax.swing.JButton();
-        jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
+        Lbl_Imagen = new javax.swing.JLabel();
 
         jButton1.setText("jButton1");
 
@@ -113,23 +132,11 @@ public class Vista extends javax.swing.JFrame {
             }
         });
         getContentPane().add(btn_Opcion2, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 140, 180, 80));
-
-        jPanel1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 556, Short.MAX_VALUE)
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 136, Short.MAX_VALUE)
-        );
-
-        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 230, 560, 140));
         getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 370, -1, 10));
         getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 370, -1, 10));
+
+        Lbl_Imagen.setText("jLabel3");
+        getContentPane().add(Lbl_Imagen, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 230, 540, 140));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -179,6 +186,7 @@ public class Vista extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel Lbl_Imagen;
     private javax.swing.JLabel Lbl_Pregunta;
     private javax.swing.JButton btn_Opcion1;
     private javax.swing.JButton btn_Opcion2;
@@ -186,7 +194,6 @@ public class Vista extends javax.swing.JFrame {
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel_Q_Container;
     // End of variables declaration//GEN-END:variables
 }
